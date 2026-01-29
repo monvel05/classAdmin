@@ -1,0 +1,149 @@
+:host {
+  /* --- PALETA DE COLORES (Locales) --- */
+  --bg-cream: #F9F6F0;        /* Fondo principal */
+  --card-white: #FFFFFF;      /* Fondo de tarjetas */
+  
+  --text-main: #1A1A1A;       /* Texto principal */
+  --text-secondary: #888888;  /* Texto gris */
+  
+  --accent-black: #111111;    /* Botones principales */
+  --accent-yellow: #FBE6A2;   /* Cabecera de tabla (Amarillo pastel) */
+  
+  --btn-edit-text: #4a90e2;   /* Azul para editar */
+  --btn-edit-bg: rgba(74, 144, 226, 0.1);
+  
+  --btn-delete-text: #e57373; /* Rojo suave para borrar */
+  --btn-delete-bg: rgba(229, 115, 115, 0.1);
+
+  /* --- DIMENSIONES --- */
+  --card-radius: 24px;
+  --item-radius: 12px;
+}
+
+/* 1. Estructura General */
+ion-content {
+  --background: var(--bg-cream);
+}
+
+ion-header {
+  ion-toolbar {
+    --background: var(--bg-cream);
+    --border-style: none;
+    --color: var(--text-main);
+
+    ion-title {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.5px;
+      padding-inline-start: 16px;
+    }
+  }
+}
+
+/* 2. Botón Flotante (FAB) - Estilo "Squircle" negro */
+ion-fab-button {
+  --background: var(--accent-black);
+  --color: #fff;
+  --box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  --border-radius: 18px; /* Borde suave */
+  
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  ion-icon {
+    font-size: 26px;
+  }
+}
+
+/* 3. Contenedor tipo Tarjeta para la Lista */
+ion-list {
+  background: var(--card-white);
+  border-radius: var(--card-radius);
+  margin: 20px;
+  padding: 0; /* Quitamos padding interno para que el header amarillo toque los bordes */
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.03);
+  overflow: hidden; /* Mantiene las esquinas redondeadas */
+}
+
+/* 4. Encabezado de la Tabla */
+ion-item:first-of-type {
+  --background: var(--accent-yellow);
+  --min-height: 56px;
+  --border-width: 0;
+  
+  ion-col {
+    color: var(--text-secondary);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1.2px;
+    opacity: 0.9;
+  }
+}
+
+/* 5. Filas de Datos */
+ion-item:not(:first-of-type) {
+  --background: var(--card-white);
+  --border-color: #f4f4f4;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  cursor: pointer;
+  
+  /* Animación suave al pasar el mouse */
+  transition: --background 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    --background: #fafafa;
+    z-index: 10; /* Para que la sombra se vea bien */
+    // Opcional: un ligero desplazamiento a la derecha
+    // transform: translateX(4px); 
+  }
+
+  ion-col {
+    font-size: 0.95rem;
+    color: var(--text-main);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* 6. Botones de Acción Interactivos */
+ion-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  margin: 0 4px;
+  height: 36px;
+  width: 36px;
+  
+  /* Botón Editar */
+  &[color="primary"] {
+    --color: var(--btn-edit-text);
+    --background: var(--btn-edit-bg); /* Fondo sutil */
+    --background-hover: rgba(74, 144, 226, 0.2);
+    --border-radius: 8px;
+  }
+
+  /* Botón Borrar */
+  &[color="danger"] {
+    --color: var(--btn-delete-text);
+    --background: var(--btn-delete-bg); /* Fondo sutil */
+    --background-hover: rgba(229, 115, 115, 0.2);
+    --border-radius: 8px;
+  }
+  
+  ion-icon {
+    font-size: 1.1rem;
+  }
+}
+
+/* 7. Estado Vacío (Empty State) */
+ion-label.ion-text-center {
+  color: var(--text-secondary);
+  font-weight: 500;
+  padding: 40px 0;
+  letter-spacing: 0.5px;
+}

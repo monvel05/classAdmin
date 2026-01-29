@@ -1,0 +1,7 @@
+{
+  "name": "classAdmin",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Student Management
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="primary" (click)="addUser()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-list>
+    <ion-item color="light" lines="full">
+      <ion-grid>
+        <ion-row>
+          <ion-col><strong>Name</strong></ion-col>
+          <ion-col><strong>Last Name</strong></ion-col>
+          <ion-col><strong>Gender</strong></ion-col>
+          <ion-col><strong>Student ID</strong></ion-col>
+          <ion-col size="auto"><strong>Actions</strong></ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-item>
+
+    @for(user of users; track user) {
+      <ion-item lines="full">
+        <ion-grid>
+          <ion-row class="ion-align-items-center">
+            <ion-col>{{user.name}}</ion-col>
+            <ion-col>{{user.surname}}</ion-col>
+            <ion-col>{{user.genre}}</ion-col>
+            <ion-col>{{user.studentId}}</ion-col>
+
+            <ion-col size="auto">
+              <ion-button fill="clear" color="primary" (click)="editUser(user)">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+              </ion-button>
+
+              <ion-button fill="clear" color="danger" (click)="deleteUser(user)">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-item>
+    } @empty {
+      <ion-item lines="none">
+        <ion-label class="ion-text-center">No users found.</ion-label>
+      </ion-item>
+    }
+  </ion-list>
+</ion-content>
